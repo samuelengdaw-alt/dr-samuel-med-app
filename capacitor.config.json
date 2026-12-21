@@ -1,0 +1,8 @@
+{
+  "appId": "et.wb.drsamuel.medledger",
+  "appName": "Dr.Samuel @ W.B",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
