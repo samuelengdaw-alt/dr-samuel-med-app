@@ -23,15 +23,24 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies & sync Capacitor
+      - name: Prepare www folder & sync Capacitor
         run: |
-          npm install
+          mkdir -p www
+          if [ ! -f www/index.html ]; then
+            if [ -f index.html ]; then
+              cp index.html www/index.html
+            elif [ -f Dr_Samuel_WB_Medicine_App_v36.html ]; then
+              cp Dr_Samuel_WB_Medicine_App_v36.html www/index.html
+            fi
+          fi
+          ls -la www
+          npm install --no-audit --no-fund
           npx cap add android || true
           npx cap sync android
 
       - name: Build Debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
